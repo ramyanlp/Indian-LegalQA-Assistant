@@ -1,0 +1,22 @@
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Model files
+e5_legal_model/
+e5_legal_model.zip
+
+# Dataset and vector index
+legal_data.pkl
+legal_index.faiss
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
