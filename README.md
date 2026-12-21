@@ -1,8 +1,8 @@
-Indian Legal Question Answering Assistant
+**Indian Legal Question Answering Assistant**
 
 An AI-powered legal question retrieval application built using **E5-small-v2, FAISS, Sentence Transformers, and Streamlit**. The system retrieves semantically similar questions from an Indian legal question-answering dataset and displays their corresponding answers and case information.
 
-1. Project Overview
+**1. Project Overview**
 
 Finding relevant information from large legal datasets can be challenging because users may express the same legal question in different ways.
 
@@ -10,14 +10,15 @@ This project uses semantic search to identify questions with similar meanings ra
 
 Users can enter a legal question through a Streamlit interface. The application retrieves the five most similar questions from the dataset and displays their corresponding answers, case names, judgment dates, and similarity scores.
 
-2. Objectives
+**2. Objectives**
 
 - Develop a semantic search system for Indian legal questions.
 - Generate text embeddings using a pre-trained Transformer model.
 - Implement efficient similarity search using FAISS.
 - Retrieve relevant legal question-answer pairs.
 - Develop an interactive interface using Streamlit.
-3. Technologies Used
+
+**3. Technologies Used**
 
 | Component | Technology |
 |---|---|
@@ -28,26 +29,27 @@ Users can enter a legal question through a Streamlit interface. The application 
 | Data processing | Pandas, NumPy |
 | User interface | Streamlit |
 
-4. Dataset
+## 4. Dataset
 
-Dataset: IndicLegalQA Dataset
+This project uses the **IndicLegalQA Dataset**, a collection of 10,000 question-answer pairs derived from 1,256 Indian Supreme Court judgments.
 
-The dataset contains approximately 10,000 Indian legal question-answer records.
+The dataset includes legal questions, corresponding answers, case names, and judgment dates covering various civil and criminal law domains.
 
-The records include:
-- Case name
-- Judgment date
-- Legal question
-- Answer
-- Reference PDF identifier
+**Original Dataset Source:** [IndicLegalQA Dataset – Mendeley Data, Version 2](https://data.mendeley.com/datasets/gf8n8cnmvc/2)
 
-After preprocessing and duplicate removal, 9,972 records were retained for the retrieval system.
+**Dataset Citation:**
 
-Data usage: The dataset is used for research and development purposes. Please refer to the original dataset source and its licence for access and redistribution conditions.
+K, Veningston; Mishra, Apratim (2024). *IndicLegalQA Dataset*. Mendeley Data, Version 2. https://doi.org/10.17632/gf8n8cnmvc.2
 
-The dataset files are not included in this repository.
+**Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-5. System Architecture
+### Dataset Preprocessing
+
+The dataset was downloaded from a Kaggle copy of IndicLegalQA and processed for this project. After preprocessing and duplicate removal, 9,972 question-answer records were retained for the semantic retrieval system.
+
+The dataset is used for research and development purposes. The dataset files are not included in this repository. Users can obtain the original dataset from the Mendeley Data source linked above.
+
+**5. System Architecture**
 
 The application follows a semantic retrieval pipeline.
 
@@ -59,7 +61,7 @@ The application follows a semantic retrieval pipeline.
 6. Result retrieval: Retrieve the corresponding answers and case information from the original dataset.
 7. Presentation: Display the retrieved records through a Streamlit interface.
 
-6. Project Structure
+**6. Project Structure**
 
 Indian_Legal_QA_Assistant/
 │
@@ -73,7 +75,7 @@ Indian_Legal_QA_Assistant/
 
 The dataset, FAISS index, and saved model are local project assets and should not be publicly redistributed without checking their applicable licences and permissions.
 
-7. Installation and Setup
+**7. Installation and Setup**
 
 Step 1: Clone the repository
 
@@ -112,7 +114,7 @@ Open the local URL displayed in the terminal, usually:
 
 http://localhost:8501
 
-8. Application Features
+**8. Application Features**
 
 - User-friendly legal question input.
 - Semantic question retrieval.
@@ -121,7 +123,7 @@ http://localhost:8501
 - Case names and judgment dates.
 - Similarity scores for retrieved records.
 
-9. Limitations
+**9. Limitations**
 
 - The application retrieves existing question-answer pairs; it does not generate new legal answers.
 - The current retrieval corpus consists of QA records rather than the complete text of court judgments.
@@ -129,7 +131,7 @@ http://localhost:8501
 - Retrieved answers should be checked against the original legal sources before being relied upon.
 - The system is a prototype for information retrieval and is not a substitute for professional legal advice.
 
-10. Future Enhancements
+**10. Future Enhancements**
 
 - Retrieval evaluation using Precision@K and Recall@K.
 - Improved relevance ranking and retrieval quality.
@@ -138,7 +140,7 @@ http://localhost:8501
 - Support for multilingual Indian legal queries.
 - Improved user interface and deployment.
 
-11. Author
+**11. Author**
 
 Developed as a practical NLP project exploring Transformer-based semantic retrieval for Indian legal question answering.
 
