@@ -1,4 +1,6 @@
 import streamlit as st
+import os
+from huggingface_hub import snapshot_download
 
 #st.set_page_config(page_title="Legal QA Assistant")
 
@@ -16,19 +18,40 @@ st.set_page_config(page_title="Indian Legal QA Assistant")
 
 st.title("Indian Legal QA Assistant")
 
-# Load dataset
-st.write("Loading legal dataset...")
-legal_df = pd.read_pickle("legal_data.pkl")
+@st.cache_resource
+def load_assets():
+
+    asset_path = snapshot_download(
+        repo_id="RamyaL/indian-legalqa-assets",
+        repo_type="dataset",
+        allow_patterns=[
+            "e5_legal_model/**",
+            "legal_data.pkl",
+            "legal_index.faiss"
+        ]
+    )
+
+    legal_df = pd.read_pickle(
+        os.path.join(asset_path, "legal_data.pkl")
+    )
+
+    index = faiss.read_index(
+        os.path.join(asset_path, "legal_index.faiss")
+    )
+
+    embedding_model = SentenceTransformer(
+        os.path.join(asset_path, "e5_legal_model")
+    )
+
+    return legal_df, index, embedding_model
+
+
+st.write("Loading legal QA resources...")
+
+legal_df, index, embedding_model = load_assets()
+
 st.success(f"Dataset loaded: {len(legal_df)} records")
-
-# Load FAISS index
-st.write("Loading FAISS index...")
-index = faiss.read_index("legal_index.faiss")
-st.success(f"Index loaded: {index.ntotal} questions")
-
-# Load E5 model
-st.write("Loading E5 model...")
-embedding_model = SentenceTransformer("e5_legal_model")
+st.success(f"FAISS index loaded: {index.ntotal} questions")
 st.success("E5 model loaded successfully!")
 
 st.write("Your legal question retrieval system is ready.")
