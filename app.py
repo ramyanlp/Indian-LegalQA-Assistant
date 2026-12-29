@@ -59,9 +59,31 @@ st.divider()
 
 st.subheader("Ask a Legal Question")
 
-user_query = st.text_input(
-    "Enter your legal question:"
+sample_questions = [
+    "What are the legal grounds for filing an appeal?",
+    "What is the procedure for obtaining bail?",
+    "What are the rights of an accused person?",
+    "What is the limitation period for filing a civil suit?",
+    "What are the legal provisions relating to property disputes?",
+    "What remedies are available in cases of breach of contract?",
+    "What is the procedure for filing a writ petition?",
+    "Enter my own question"
+]
+
+selected_question = st.selectbox(
+    "Choose a sample legal question:",
+    ["-- Select a question --"] + sample_questions
 )
+
+if selected_question == "Enter my own question":
+    user_query = st.text_input(
+        "Type your legal question:",
+        placeholder="Enter your question here..."
+    )
+elif selected_question != "-- Select a question --":
+    user_query = selected_question
+else:
+    user_query = ""
 
 if st.button("Search"):
     if user_query.strip():
