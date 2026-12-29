@@ -48,6 +48,9 @@ K, Veningston; Mishra, Apratim (2024). *IndicLegalQA Dataset*. Mendeley Data, Ve
 The dataset was downloaded from a Kaggle copy of IndicLegalQA and processed for this project. After preprocessing and duplicate removal, 9,972 question-answer records were retained for the semantic retrieval system.
 
 The dataset is used for research and development purposes. The dataset files are not included in this repository. Users can obtain the original dataset from the Mendeley Data source linked above.
+The original dataset authors are credited and do not endorse this application.
+
+This project is an independent research prototype and is not an official government or judicial application.
 
 **5. System Architecture**
 
