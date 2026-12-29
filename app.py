@@ -1,6 +1,10 @@
 import streamlit as st
 import os
+import pandas as pd
+import faiss
+
 from huggingface_hub import snapshot_download
+from sentence_transformers import SentenceTransformer
 
 #st.set_page_config(page_title="Legal QA Assistant")
 
@@ -9,11 +13,6 @@ from huggingface_hub import snapshot_download
 #st.success("Streamlit is working!")
 
 #st.write("Welcome! Ask your Indian legal questions here.")
-import streamlit as st
-import pandas as pd
-import faiss
-from sentence_transformers import SentenceTransformer
-
 st.set_page_config(page_title="Indian Legal QA Assistant")
 
 st.title("Indian Legal QA Assistant")
@@ -79,8 +78,10 @@ if st.button("Search"):
             st.warning("No sufficiently similar legal records found.")
         else:
             # Keep your existing results retrieval and display code here
-            results = legal_df.iloc[indices[0]].copy()
-            results["similarity"] = scores[0]
+            valid = indices[0] != -1
+
+            results = legal_df.iloc[indices[0][valid]].copy()
+            results["similarity"] = scores[0][valid]
 
             st.subheader("Retrieved Legal Records")
 
